@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+ <PropertyGroup>
+  <TargetFramework>net9.0</TargetFramework>
+  <RootNamespace>SO20262304.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+  <AssemblyName>SO20262304.$(MSBuildProjectName)</AssemblyName>
+  <Nullable>enable</Nullable>
+  <ImplicitUsings>enable</ImplicitUsings>
+ </PropertyGroup>
+
+ <ItemGroup>
+  <PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0" />
+  <PackageReference Include="Elastic.Serilog.Sinks" Version="9.0.0" />
+  <PackageReference Include="FluentValidation" Version="12.1.1" />
+  <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
+  <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.15" />
+  <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.14">
+    <PrivateAssets>all</PrivateAssets>
+    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+  </PackageReference>
+  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  <PackageReference Include="OpenTelemetry.Exporter.Console" Version="1.15.3" />
+  <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.15.3" />
+  <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.15.2" />
+  <PackageReference Include="OpenTelemetry.Instrumentation.EntityFrameworkCore" Version="1.15.1-beta.1" />
+  <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+  <PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
+  <PackageReference Include="WolverineFx" Version="5.32.1" />
+  <PackageReference Include="WolverineFx.FluentValidation" Version="5.32.1" />
+  <PackageReference Include="WolverineFx.Http" Version="5.32.1" />
+  <PackageReference Include="WolverineFx.EntityFrameworkCore" Version="5.32.1" />
+  <PackageReference Include="WolverineFx.Postgresql" Version="5.32.1" />
+  <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.7" />
+ </ItemGroup>
+
+ <ItemGroup>
+  <ProjectReference Include="..\Application\Application.csproj" />
+  <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
+ </ItemGroup>
+
+</Project>

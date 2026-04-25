@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+ <ItemGroup>
+  <ProjectReference Include="..\Domain\Domain.csproj" />
+  <ProjectReference Include="..\Application\Application.csproj" />
+ </ItemGroup>
+
+ <ItemGroup>
+   <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.14" />
+   <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+ </ItemGroup>
+
+ <PropertyGroup>
+  <TargetFramework>net9.0</TargetFramework>
+  <RootNamespace>SO20262304.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+  <AssemblyName>SO20262304.$(MSBuildProjectName)</AssemblyName>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <Nullable>enable</Nullable>
+ </PropertyGroup>
+
+</Project>

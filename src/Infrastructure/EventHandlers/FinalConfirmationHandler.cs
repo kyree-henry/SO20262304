@@ -5,13 +5,13 @@ using Wolverine;
 
 namespace SO20262304.Infrastructure.EventHandlers;
 
-public class FinalConfirmationHandlers
+public class FinalConfirmationHandler
 {
   public static async Task Handle(
     OrderPaidEvent @event,
     IEmailService emailService,
     IMessageBus bus,
-    ILogger<FinalConfirmationHandlers> logger,
+    ILogger<FinalConfirmationHandler> logger,
     CancellationToken ct)
   {
     logger.LogInformation("Order {OrderId} is paid. Sending confirmations...", @event.OrderId);

@@ -31,7 +31,6 @@ public class PlaceOrderCommandValidator : AbstractValidator<PlaceOrderCommand>
 
 public static class PlaceOrderCommandHandler
 {
-  [Transactional]
   public static async Task<(PlaceOrderResponse, OutgoingMessages)> Handle(
     PlaceOrderCommand command,
     ApplicationDbContext db,

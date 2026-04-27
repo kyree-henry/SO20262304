@@ -26,7 +26,6 @@ public class ReserveStockCommandValidator : AbstractValidator<ReserveStockComman
 
 public static class ReserveStockCommandHandler
 {
-  [Transactional]
   public static async Task<(ReserveStockResponse, OutgoingMessages)> Handle(
     ReserveStockCommand command,
     ApplicationDbContext db,

@@ -26,7 +26,6 @@ public class ReplenishStockCommandValidator : AbstractValidator<ReplenishStockCo
 
 public static class ReplenishStockCommandHandler
 {
-  [Transactional]
   public static async Task<(ReplenishStockResponse, OutgoingMessages)> Handle(
     ReplenishStockCommand command,
     ApplicationDbContext db,

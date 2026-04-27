@@ -27,7 +27,6 @@ public class AdjustStockCommandValidator : AbstractValidator<AdjustStockCommand>
 
 public static class AdjustStockCommandHandler
 {
-  [Transactional]
   public static async Task<(AdjustStockResponse, OutgoingMessages)> Handle(
     AdjustStockCommand command,
     ApplicationDbContext db,

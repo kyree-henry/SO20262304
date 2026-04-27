@@ -1,7 +1,6 @@
 using Serilog;
 using Wolverine;
 using Wolverine.EntityFrameworkCore;
-using Wolverine.Postgresql;
 using SO20262304.Application.Middleware;
 using SO20262304.Infrastructure;
 using SO20262304.Infrastructure.Persistence;
@@ -56,17 +55,11 @@ public class Program
       })
       .UseWolverine(opts =>
       {
-        var config = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
-            .AddJsonFile("appsettings.json")
-            .AddEnvironmentVariables()
-            .Build();
-        
-        var connectionString = config.GetConnectionString("DefaultConnection");
-        opts.PersistMessagesWithPostgresql(connectionString!);
-        
         opts.Discovery.IncludeAssembly(typeof(DependencyInjection).Assembly);
-        opts.UseEntityFrameworkCoreTransactions();
+        opts.Discovery.IncludeAssembly(typeof(Program).Assembly);
+        
+        // In-memory dispatch
+        
         opts.Policies.Add<ValidationPolicy>();
       });
 }
